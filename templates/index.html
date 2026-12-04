@@ -505,6 +505,160 @@
     }
 
 }
+/* MELHORIA EXCLUSIVA DA SEÇÃO DE PLANOS */
+.planos {
+    padding: 65px 20px;
+    background: #f4f5f7;
+}
+
+.planos > h1 {
+    text-align: center;
+    color: #202735;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 35px;
+}
+
+.planos-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 22px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.plano {
+    position: relative;
+    flex: 1;
+    max-width: 380px;
+    min-width: 0;
+    padding: 35px 28px;
+    background: #292d35;
+    color: #fff;
+    border: 1px solid #3b414b;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.10);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.plano:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0,0,0,.17);
+}
+
+.plano.destaque {
+    border: 2px solid #f5a623;
+    background: #252b36;
+}
+
+.plano h3 {
+    text-align: center;
+    color: #f5a623;
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.plano .desc {
+    min-height: 42px;
+    text-align: center;
+    color: #e0e4eb;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.plano ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.plano li {
+    position: relative;
+    text-align: center;
+    padding: 12px 5px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+    font-size: 13px;
+    cursor: help;
+}
+
+.plano li:last-child {
+    border-bottom: none;
+}
+
+/* EXPLICAÇÃO AO PASSAR O MOUSE */
+.plano li::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translate(-50%, 5px);
+    width: 220px;
+    padding: 11px 13px;
+    background: #fff;
+    color: #252b36;
+    border: 1px solid #f5a623;
+    border-radius: 9px;
+    box-shadow: 0 8px 22px rgba(0,0,0,.18);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+    white-space: normal;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 20;
+    transition: opacity .2s, transform .2s;
+}
+
+.plano li:hover::after,
+.plano li:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.btn-criar-salao {
+    border-radius: 8px;
+    padding: 14px 25px;
+    font-weight: 700;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.btn-criar-salao:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,.18);
+}
+
+@media (max-width: 800px) {
+    .planos-container {
+        flex-wrap: wrap;
+    }
+
+    .plano {
+        flex: 1 1 280px;
+        max-width: 400px;
+    }
+
+    .planos > h1 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 480px) {
+    .planos-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .plano {
+        width: 100%;
+        max-width: 360px;
+        box-sizing: border-box;
+    }
+}
 </style>
 <meta charset="UTF-8">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -624,70 +778,72 @@ Através do sistema, é possível controlar todas as etapas do seu negócio de f
 </section>
 <BR><BR><BR>
 <section class="planos" id="planos">
-   <h1>Nossos Planos</h1><br><br>
+    <h1>Nossos Planos</h1>
 
-  <div class="planos-container">
+    <div class="planos-container">
 
-    <!-- Essencial -->
-    <div class="plano">
-      <h3>Plano Essencial</h3>
-      <p class="desc">Ideal para pequenos salões que querem começar a se organizar.</p>
+        <!-- PLANO ESSENCIAL -->
+        <div class="plano">
+            <h3>Plano Essencial</h3>
+            <p class="desc">
+                Ideal para pequenos salões que querem começar a se organizar.
+            </p>
 
-      <ul>
-        <li>✓ Agenda</li>
-        <li>✓ Contratos</li>
-        <li>✓ Novo Contrato</li>
-        <li>✓ Financeiro</li>
-        <li>✓ Comprovantes</li>
-      </ul>
+            <ul>
+                <li data-tooltip="Organize os eventos e acompanhe as datas reservadas do salão.">✓ Agenda</li>
+                <li data-tooltip="Consulte os contratos registrados e acompanhe as informações dos clientes.">✓ Contratos</li>
+                <li data-tooltip="Cadastre os dados do evento, cliente, valores e condições de pagamento.">✓ Novo Contrato</li>
+                <li data-tooltip="Acompanhe os valores e as informações financeiras dos contratos.">✓ Financeiro</li>
+                <li data-tooltip="Consulte os comprovantes relacionados aos pagamentos registrados.">✓ Comprovantes</li>
+            </ul>
+        </div>
+
+        <!-- PLANO PROFISSIONAL -->
+        <div class="plano destaque">
+            <h3>Plano Profissional</h3>
+            <p class="desc">
+                Perfeito para salões que querem crescer e ter mais controle.
+            </p>
+
+            <ul>
+                <li data-tooltip="Visualize indicadores e informações gerais do funcionamento do salão.">✓ Visão Geral</li>
+                <li data-tooltip="Organize os eventos e acompanhe as datas reservadas do salão.">✓ Agenda</li>
+                <li data-tooltip="Consulte os contratos registrados e acompanhe as informações dos clientes.">✓ Contratos</li>
+                <li data-tooltip="Cadastre os dados do evento, cliente, valores e condições de pagamento.">✓ Novo Contrato</li>
+                <li data-tooltip="Acompanhe os valores e as informações financeiras dos contratos.">✓ Financeiro</li>
+                <li data-tooltip="Consulte os comprovantes relacionados aos pagamentos registrados.">✓ Comprovantes</li>
+                <li data-tooltip="Consulte os serviços adicionais vinculados aos contratos dos eventos.">✓ Serviços Contratados</li>
+            </ul>
+        </div>
+
+        <!-- PLANO AVANÇADO -->
+        <div class="plano">
+            <h3>Plano Avançado</h3>
+            <p class="desc">
+                Solução completa para máxima performance e gestão profissional.
+            </p>
+
+            <ul>
+                <li data-tooltip="Visualize indicadores e informações gerais do funcionamento do salão.">✓ Visão Geral</li>
+                <li data-tooltip="Organize os eventos e acompanhe as datas reservadas do salão.">✓ Agenda</li>
+                <li data-tooltip="Consulte os contratos registrados e acompanhe as informações dos clientes.">✓ Contratos</li>
+                <li data-tooltip="Cadastre os dados do evento, cliente, valores e condições de pagamento.">✓ Novo Contrato</li>
+                <li data-tooltip="Acompanhe os valores e as informações financeiras dos contratos.">✓ Financeiro</li>
+                <li data-tooltip="Consulte e controle os produtos e materiais cadastrados no estoque.">✓ Estoque</li>
+                <li data-tooltip="Consulte os comprovantes relacionados aos pagamentos registrados.">✓ Comprovantes</li>
+                <li data-tooltip="Acompanhe as visitas registradas e as informações relacionadas aos interessados.">✓ Visitas</li>
+                <li data-tooltip="Consulte os serviços adicionais vinculados aos contratos dos eventos.">✓ Serviços Contratados</li>
+            </ul>
+        </div>
+
     </div>
 
-    <!-- Profissional -->
-    <div class="plano destaque">
-      <h3>Plano Profissional</h3>
-      <p class="desc">Perfeito para salões que querem crescer e ter mais controle.</p>
-
-      <ul>
-        <li>✓ Visão Geral</li>
-        <li>✓ Agenda</li>
-        <li>✓ Contratos</li>
-        <li>✓ Novo Contrato</li>
-        <li>✓ Financeiro</li>
-        <li>✓ Comprovantes</li>
-        <li>✓ Serviços Contratados</li>
-      </ul>
+    <div style="text-align:center; margin-top:35px;">
+        <button class="btn-criar-salao" onclick="abrirNovoSalao()">
+            ESCOLHER UM PLANO
+        </button>
+        <BR><BR>
     </div>
-
-    <!-- Avançado -->
-    <div class="plano">
-      <h3>Plano Avançado</h3>
-      <p class="desc">Solução completa para máxima performance e gestão profissional.</p>
-
-      <ul>
-        <li>✓ Visão Geral</li>
-        <li>✓ Agenda</li>
-        <li>✓ Contratos</li>
-        <li>✓ Novo Contrato</li>
-        <li>✓ Financeiro</li>
-        <li>✓ Estoque</li>
-        <li>✓ Comprovantes</li>
-        <li>✓ Visitas</li>
-        <li>✓ Serviços Contratados</li>
-      </ul>
-    </div>
-
-  </div>
-<div style="
-  text-align: center;
-  margin-top: 45px;
-">
-
-<button class="btn-criar-salao" onclick="abrirNovoSalao()">
-    ESCOLHER UM PLANO
-</button>
-
-</div>
-</section>
 <section class="orcamento-section" id="orcamento">
   <div class="orcamento-container">
 
